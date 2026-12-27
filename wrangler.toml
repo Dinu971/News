@@ -1,0 +1,11 @@
+name = "inkbyte-news-worker"
+main = "worker/index.ts"
+compatibility_date = "2026-12-24"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "news-db"
+database_id = "9fc3f8ff-1eb6-45ef-87b0-688af6b13573"
+
+[triggers]
+crons = ["*/15 * * * *"]

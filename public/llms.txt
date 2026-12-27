@@ -1,0 +1,22 @@
+# Inkbyte — Global Multi-Sector News Aggregator
+
+> Inkbyte delivers concise, summarized global news across World Events, Personal, Highlights, and Portfolio sectors. Every card includes a headline, image, short summary, and a direct link to read the full story on the original publisher's website.
+
+## Editorial & Attribution Model
+- Format: Image + Headline + Short Description + Concise Summary + Source Redirect Link.
+- No video hosting or full-article reproduction.
+- Original publishers are clearly credited on every card and linked directly (`rel="noopener noreferrer"`).
+- Content updates automatically every 15 minutes via curated global RSS feeds.
+
+## Site Structure & Key Sections
+- [Home](https://YOUR_DOMAIN.com/): Hero Bento featured stories, breaking "In the Loop" ticker, Latest News, Popular Story, and Highlights.
+- [World Events](https://YOUR_DOMAIN.com/world-events): Geopolitics, international affairs, climate, and breaking global developments.
+- [Startup](https://YOUR_DOMAIN.com/startup): India and global startup, venture, innovation, and emerging-company news.
+- [Student](https://YOUR_DOMAIN.com/student): Exam updates, scholarships, internships, campus technology, and career briefs.
+- [Highlights](https://YOUR_DOMAIN.com/highlights): Curated deep-dive summaries and standout stories across all sectors.
+- [Portfolio](https://YOUR_DOMAIN.com/portfolio): Markets, business, economy, startups, and investment news.
+
+## Technical & Discovery
+- Sitemap: https://YOUR_DOMAIN.com/sitemap.xml
+- Robots Policy: https://YOUR_DOMAIN.com/robots.txt
+- Contact: people.voice@gmail.com

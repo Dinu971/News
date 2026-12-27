@@ -1,0 +1,9 @@
+{
+  "name": "Inkbyte",
+  "short_name": "Inkbyte",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#FF4B12",
+  "icons": []
+}
