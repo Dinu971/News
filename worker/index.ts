@@ -248,7 +248,7 @@ export default {
         headers: {
           "Content-Type": "application/json",
           "Access-Control-Allow-Origin": "*",
-          "Cache-Control": "public, max-age=180, s-maxage=300",
+          "Cache-Control": "public, max-age=60, s-maxage=120",
         },
       });
     }
@@ -522,7 +522,7 @@ export default {
         headers: {
           "Content-Type": "application/json",
           "Access-Control-Allow-Origin": "*",
-          "Cache-Control": "public, max-age=300, s-maxage=600",
+          "Cache-Control": "public, max-age=60, s-maxage=120",
         },
       });
     }

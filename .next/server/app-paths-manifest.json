@@ -1,17 +1,8 @@
 {
-  "/_not-found/page": "app/_not-found/page.js",
-  "/personal/page": "app/personal/page.js",
-  "/robots.txt/route": "app/robots.txt/route.js",
-  "/student/page": "app/student/page.js",
-  "/sitemap.xml/route": "app/sitemap.xml/route.js",
-  "/about/page": "app/about/page.js",
-  "/highlights/page": "app/highlights/page.js",
-  "/page": "app/page.js",
-  "/portfolio/page": "app/portfolio/page.js",
-  "/privacy-policy/page": "app/privacy-policy/page.js",
-  "/terms/page": "app/terms/page.js",
-  "/startup/page": "app/startup/page.js",
-  "/topics/page": "app/topics/page.js",
   "/world-events/page": "app/world-events/page.js",
-  "/search/page": "app/search/page.js"
+  "/startup/page": "app/startup/page.js",
+  "/student/page": "app/student/page.js",
+  "/page": "app/page.js",
+  "/highlights/page": "app/highlights/page.js",
+  "/portfolio/page": "app/portfolio/page.js"
 }

@@ -1,7 +1,7 @@
-import { mockNews } from "@/data/mockNews";
+import type { NewsArticle } from "@/data/mockNews";
 
-export function InTheLoopTicker() {
-  const headlines = mockNews.map((article) => article.title).join("  •  ");
+export function InTheLoopTicker({ articles = [] }: { articles?: NewsArticle[] }) {
+  const headlines = articles.map((article) => article.title).join("  •  ");
   return (
     <section className="relative z-10 block w-full px-5 lg:px-10">
       <div className="mx-auto max-w-[1400px]">

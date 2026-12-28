@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { fetchEventDetail, fetchEvents, fetchNews, type NewsArticle as ApiArticle, type WorldEventApi } from "@/lib/api";
-import { mockEvents, mockEventArticles, type WorldEvent, type WorldEventCategory } from "@/data/mockEvents";
-import { mockNews, type NewsArticle } from "@/data/mockNews";
+import type { WorldEvent, WorldEventCategory } from "@/data/mockEvents";
+import type { NewsArticle } from "@/data/mockNews";
 import { useNewsModal } from "@/context/NewsModalContext";
 import { EventTimelineModal } from "@/components/EventTimelineModal";
 
@@ -88,9 +88,9 @@ export function WorldEventsHub() {
   const [category, setCategory] = useState("all");
   const [region, setRegion] = useState("all");
   const [impact, setImpact] = useState("all");
-  const [events, setEvents] = useState<WorldEvent[]>(mockEvents);
-  const [generalNews, setGeneralNews] = useState<NewsArticle[]>(mockNews.filter((item) => item.category === "world-events"));
-  const [selectedSlug, setSelectedSlug] = useState(mockEvents[0].slug);
+  const [events, setEvents] = useState<WorldEvent[]>([]);
+  const [generalNews, setGeneralNews] = useState<NewsArticle[]>([]);
+  const [selectedSlug, setSelectedSlug] = useState("");
   const [liveTimeline, setLiveTimeline] = useState<NewsArticle[]>([]);
   const [timelineEvent, setTimelineEvent] = useState<WorldEvent | null>(null);
 
@@ -103,7 +103,10 @@ export function WorldEventsHub() {
       });
       const liveNews = await fetchNews({ category: "world-events", limit: 40 });
       if (!active) return;
-      if (liveEvents.length) setEvents(liveEvents as unknown as WorldEvent[]);
+      if (liveEvents.length) {
+        setEvents(liveEvents as unknown as WorldEvent[]);
+        setSelectedSlug((current) => current || (liveEvents[0] as unknown as WorldEvent).slug);
+      }
       if (liveNews.length) setGeneralNews(liveNews.map(normalizeArticle));
     }
     load();
@@ -339,7 +342,7 @@ export function WorldEventsHub() {
       <EventTimelineModal
         event={timelineEvent}
         articles={timelineEvent
-          ? (liveTimeline.length ? liveTimeline : (mockEventArticles[timelineEvent.id] || []))
+          ? liveTimeline
           : []}
         onClose={() => setTimelineEvent(null)}
       />

@@ -1,14 +1,6 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
-import { HeroBento } from "@/components/HeroBento";
-import { InTheLoopTicker } from "@/components/InTheLoopTicker";
-import { LatestNewsCarousel } from "@/components/LatestNewsCarousel";
-import { PopularStoryDarkSection } from "@/components/PopularStoryDarkSection";
-import { HighlightSection } from "@/components/HighlightSection";
-import { NewsletterCTA } from "@/components/NewsletterCTA";
-import { Footer } from "@/components/Footer";
-import { PopularTopics } from "@/components/PopularTopics";
-import { mockNews } from "@/data/mockNews";
+import { LiveHomepage } from "@/components/LiveHomepage";
 
 export const metadata: Metadata = {
   title: "Global News",
@@ -39,15 +31,8 @@ export default function HomePage() {
             Find News that Meet With Your Needs
           </h1>
           </div>
-          <HeroBento articles={mockNews.slice(0, 5)} />
         </section>
-        <InTheLoopTicker />
-        <LatestNewsCarousel articles={mockNews.slice(1, 7)} />
-        <PopularStoryDarkSection articles={[mockNews[6], mockNews[5], mockNews[4], mockNews[2]]} />
-        <HighlightSection articles={[mockNews[2], mockNews[3], mockNews[4], mockNews[5], mockNews[7]]} />
-        <PopularTopics />
-        <NewsletterCTA />
-        <Footer />
+        <LiveHomepage />
       </main>
     </>
   );

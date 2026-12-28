@@ -20,7 +20,7 @@ export interface NewsArticle {
 
 const API_BASE =
   process.env.NEXT_PUBLIC_NEWS_API_URL ||
-  "https://inkbyte-news-worker.YOUR_SUBDOMAIN.workers.dev";
+  "https://news.inkbyte.workers.dev";
 
 export async function fetchNews(options?: {
   category?: string;
@@ -50,6 +50,20 @@ export async function fetchNews(options?: {
     );
   } catch (error) {
     console.error("Failed to fetch live news:", error);
+    return [];
+  }
+}
+
+export async function fetchLocalNews(city: string): Promise<NewsArticle[]> {
+  const params = new URLSearchParams({ city, _: String(Date.now()) });
+  try {
+    const response = await fetch(`${API_BASE}/api/local-news?${params.toString()}`, {
+      cache: "no-store",
+    });
+    if (!response.ok) return [];
+    const data = await response.json() as { articles?: unknown };
+    return Array.isArray(data.articles) ? data.articles as NewsArticle[] : [];
+  } catch {
     return [];
   }
 }

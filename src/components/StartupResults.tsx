@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Star } from "lucide-react";
 import { fetchNews, type NewsArticle as ApiArticle } from "@/lib/api";
-import { mockNews, type NewsArticle } from "@/data/mockNews";
+import type { NewsArticle } from "@/data/mockNews";
 import { useNewsModal } from "@/context/NewsModalContext";
 
 const filters = ["All", "FinTech", "AI & Tech", "Funding", "Announcement", "Financial Services", "EV & Mobility", "Women in Tech", "DeepTech"];
@@ -45,7 +45,7 @@ export function StartupResults() {
     async function load() {
       const live = await fetchNews({ category: "startup", limit: 40 });
       if (!active) return;
-      setArticles(live.length ? live.map(normalizeApiArticle) : mockNews.filter((article) => article.category === "startup"));
+      setArticles(live.map(normalizeApiArticle));
       setLoading(false);
     }
     load();

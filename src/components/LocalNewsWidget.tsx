@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, SlidersHorizontal, X } from "lucide-react";
-import { fetchNews, type NewsArticle as ApiArticle } from "@/lib/api";
-import { mockNews, type NewsArticle } from "@/data/mockNews";
+import { fetchLocalNews, type NewsArticle as ApiArticle } from "@/lib/api";
+import type { NewsArticle } from "@/data/mockNews";
 import { useNewsModal } from "@/context/NewsModalContext";
 
 const cityDirectory = [
@@ -64,12 +64,9 @@ export function LocalNewsWidget() {
   useEffect(() => {
     let active = true;
     async function load() {
-      const live = await fetchNews({ q: activeCity, limit: 12 });
+      const live = await fetchLocalNews(activeCity);
       if (!active) return;
-      const matches = live.map(normalizeArticle).filter((article) =>
-        `${article.title} ${article.description}`.toLowerCase().includes(activeCity.toLowerCase()),
-      );
-      setArticles(matches.length ? matches.slice(0, 4) : mockNews.slice(0, 4));
+      setArticles(live.map(normalizeArticle).slice(0, 12));
     }
     load();
     return () => {
